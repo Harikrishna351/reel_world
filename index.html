@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solve.Global | Tech Solutions for Real Problems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        impact: {
+                            blue: '#0066FF',
+                            green: '#00C853',
+                            amber: '#FFB300',
+                            coral: '#FF6B6B',
+                            dark: '#0a0a0a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #0066FF 0%, #00C853 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .pulse-dot {
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .solution-card:hover .solution-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .live-counter {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-impact-dark text-white font-sans overflow-x-hidden">
+
+    <!-- Live Impact Ticker -->
+    <div class="fixed top-0 w-full bg-black/80 backdrop-blur z-50 border-b border-white/10 text-xs py-2 overflow-hidden">
+        <div class="flex whitespace-nowrap animate-marquee">
+            <span class="mx-8 text-impact-green">● AI detecting diseases in rural Africa: 12,450 scans today</span>
+            <span class="mx-8 text-impact-blue">● Carbon captured by direct air capture: 284 tons</span>
+            <span class="mx-8 text-impact-amber">● Students learning via satellite: 45,000 connected</span>
+            <span class="mx-8 text-impact-coral">● Clean water provided: 89,000 liters this hour</span>
+            <span class="mx-8 text-impact-green">● Renewable energy generated: 450 MWh</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-8 w-full z-40 px-6 py-4">
+        <div class="max-w-7xl mx-auto glass-card rounded-full px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-impact-blue to-impact-green rounded-lg flex items-center justify-center">
+                    <i class="fas fa-globe text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tight">Solve<span class="text-impact-green">.Global</span></span>
+            </div>
+
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+                <a href="#challenges" class="hover:text-white transition">Challenges</a>
+                <a href="#solutions" class="hover:text-white transition">Solutions</a>
+                <a href="#impact" class="hover:text-white transition">Live Impact</a>
+                <a href="#contribute" class="hover:text-white transition">Contribute</a>
+            </div>
+
+            <button class="bg-white text-black px-6 py-2 rounded-full font-bold hover:scale-105 transition text-sm">
+                Join Mission
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative pt-32 pb-20 px-6">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,102,255,0.15),transparent_50%)]"></div>
+            <div class="absolute top-20 right-20 w-96 h-96 bg-impact-green/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 left-20 w-96 h-96 bg-impact-blue/20 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-8">
+                <span class="w-2 h-2 bg-impact-green rounded-full pulse-dot"></span>
+                <span class="text-sm font-medium">Currently solving 847 active global challenges</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-8">
+                Technology for <br/>
+                <span class="gradient-text">Humanity's Survival</span>
+            </h1>
+
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+                From climate change to healthcare deserts, education gaps to food security.
+                We build open-source tech solutions that solve real problems for real people.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="document.getElementById('solutions').scrollIntoView()" class="px-8 py-4 bg-white text-black rounded-full font-bold text-lg hover:scale-105 transition flex items-center gap-2">
+                    Explore Solutions <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="px-8 py-4 border border-white/30 rounded-full font-bold text-lg hover:bg-white/10 transition">
+                    View Impact Data
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 max-w-4xl mx-auto">
+                <div class="glass-card p-6 rounded-2xl text-center">
+                    <div class="text-3xl font-bold text-impact-blue live-counter" id="lives-saved">2.4M</div>
+                    <div class="text-sm text-gray-400 mt-2">Lives Improved</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center">
+                    <div class="text-3xl font-bold text-impact-green live-counter" id="carbon-reduced">450K</div>
+                    <div class="text-sm text-gray-400 mt-2">Tons CO₂ Reduced</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center">
+                    <div class="text-3xl font-bold text-impact-amber live-counter" id="countries">127</div>
+                    <div class="text-sm text-gray-400 mt-2">Countries Reached</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center">
+                    <div class="text-3xl font-bold text-impact-coral live-counter" id="developers">12K</div>
+                    <div class="text-sm text-gray-400 mt-2">Active Developers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Challenges Section -->
+    <section id="challenges" class="py-32 px-6 bg-gradient-to-b from-impact-dark to-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">The Problems We're Solving</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Using AI, IoT, Blockchain, and open-source collaboration to address the UN Sustainable Development Goals
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Climate -->
+                <div class="solution-card group relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-900/50 to-blue-800/30 border border-blue-500/30 p-8 cursor-pointer hover:border-blue-400 transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl group-hover:bg-blue-500/30 transition"></div>
+                    <div class="solution-icon w-14 h-14 bg-blue-500/20 rounded-2xl flex items-center justify-center text-blue-400 text-2xl mb-6 transition-transform duration-300">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Climate Crisis</h3>
+                    <p class="text-gray-400 mb-6">Direct air capture technology, AI-powered grid optimization, and carbon tracking blockchain solutions.</p>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-blue-400">24 Active Projects</span>
+                        <span class="text-gray-500"><i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i></span>
+                    </div>
+                </div>
+
+                <!-- Healthcare -->
+                <div class="solution-card group relative overflow-hidden rounded-3xl bg-gradient-to-br from-red-900/50 to-red-800/30 border border-red-500/30 p-8 cursor-pointer hover:border-red-400 transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/20 rounded-full blur-2xl group-hover:bg-red-500/30 transition"></div>
+                    <div class="solution-icon w-14 h-14 bg-red-500/20 rounded-2xl flex items-center justify-center text-red-400 text-2xl mb-6 transition-transform duration-300">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Healthcare Access</h3>
+                    <p class="text-gray-400 mb-6">AI diagnosis tools for low-resource settings, telemedicine satellites, and portable diagnostic devices.</p>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-red-400">18 Active Projects</span>
+                        <span class="text-gray-500"><i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i></span>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="solution-card group relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-900/50 to-amber-800/30 border border-amber-500/30 p-8 cursor-pointer hover:border-amber-400 transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/20 rounded-full blur-2xl group-hover:bg-amber-500/30 transition"></div>
+                    <div class="solution-icon w-14 h-14 bg-amber-500/20 rounded-2xl flex items-center justify-center text-amber-400 text-2xl mb-6 transition-transform duration-300">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Education Gap</h3>
+                    <p class="text-gray-400 mb-6">Offline-first learning platforms, AI tutors for personalized education, and satellite internet for remote schools.</p>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-amber-400">31 Active Projects</span>
+                        <span class="text-gray-500"><i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i></span>
+                    </div>
+                </div>
+
+                <!-- Agriculture -->
+                <div class="solution-card group relative overflow-hidden rounded-3xl bg-gradient-to-br from-green-900/50 to-green-800/30 border border-green-500/30 p-8 cursor-pointer hover:border-green-400 transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-green-500/20 rounded-full blur-2xl group-hover:bg-green-500/30 transition"></div>
+                    <div class="solution-icon w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center text-green-400 text-2xl mb-6 transition-transform duration-300">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Food Security</h3>
+                    <p class="text-gray-400 mb-6">Precision agriculture using IoT sensors, AI crop prediction, and blockchain supply chain transparency.</p>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-green-400">22 Active Projects</span>
+                        <span class="text-gray-500"><i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i></span>
+                    </div>
+                </div>
+
+                <!-- Water -->
+                <div class="solution-card group relative overflow-hidden rounded-3xl bg-gradient-to-br from-cyan-900/50 to-cyan-800/30 border border-cyan-500/30 p-8 cursor-pointer hover:border-cyan-400 transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/20 rounded-full blur-2xl group-hover:bg-cyan-500/30 transition"></div>
+                    <div class="solution-icon w-14 h-14 bg-cyan-500/20 rounded-2xl flex items-center justify-center text-cyan-400 text-2xl mb-6 transition-transform duration-300">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Clean Water</h3>
+                    <p class="text-gray-400 mb-6">Solar-powered desalination, AI leak detection in infrastructure, and atmospheric water generation.</p>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-cyan-400">15 Active Projects</span>
+                        <span class="text-gray-500"><i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i></span>
+                    </div>
+                </div>
+
+                <!-- Disaster -->
+                <div class="solution-card group relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-900/50 to-orange-800/30 border border-orange-500/30 p-8 cursor-pointer hover:border-orange-400 transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/20 rounded-full blur-2xl group-hover:bg-orange-500/30 transition"></div>
+                    <div class="solution-icon w-14 h-14 bg-orange-500/20 rounded-2xl flex items-center justify-center text-orange-400 text-2xl mb-6 transition-transform duration-300">
+                        <i class="fas fa-house-damage"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Disaster Response</h3>
+                    <p class="text-gray-400 mb-6">Earthquake early warning ML, drone swarm search & rescue, and decentralized communication networks.</p>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-orange-400">12 Active Projects</span>
+                        <span class="text-gray-500"><i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Solution Detail -->
+    <section id="solutions" class="py-32 px-6 bg-black relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-5"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-impact-green/10 border border-impact-green/30 text-impact-green mb-6">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="text-sm font-bold">Featured Solution</span>
+                    </div>
+
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Project Aegle: AI Healthcare for Everyone</h2>
+                    <p class="text-xl text-gray-400 mb-8 leading-relaxed">
+                        An open-source AI diagnostic tool that runs on low-end smartphones, detecting malaria, tuberculosis, and diabetic retinopathy with 95% accuracy—no internet required.
+                    </p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-impact-green/10 flex items-center justify-center text-impact-green">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Edge Computing</h4>
+                                <p class="text-sm text-gray-400">Works offline on devices costing less than $50</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-impact-blue/10 flex items-center justify-center text-impact-blue">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Computer Vision</h4>
+                                <p class="text-sm text-gray-400">Analyzes microscope images and skin lesions instantly</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-impact-amber/10 flex items-center justify-center text-impact-amber">
+                                <i class="fas fa-globe-africa"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Global Deployment</h4>
+                                <p class="text-sm text-gray-400">Active in 340 rural clinics across 12 countries</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button class="px-6 py-3 bg-impact-green text-black rounded-lg font-bold hover:scale-105 transition">
+                            View on GitHub
+                        </button>
+                        <button class="px-6 py-3 border border-white/30 rounded-lg font-bold hover:bg-white/10 transition">
+                            Read Case Study
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-impact-green to-impact-blue rounded-3xl blur-3xl opacity-20"></div>
+                    <div class="glass-card rounded-3xl p-8 relative border border-white/10">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold text-lg">Live Diagnostics Today</h3>
+                            <span class="text-impact-green text-sm font-mono animate-pulse">● LIVE</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <img src="https://flagcdn.com/w40/ke.png" alt="Kenya" class="w-8 rounded">
+                                    <div>
+                                        <div class="font-bold">Nairobi Clinic #12</div>
+                                        <div class="text-xs text-gray-400">Malaria screening • 2 min ago</div>
+                                    </div>
+                                </div>
+                                <span class="text-impact-green font-bold">Clear</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <img src="https://flagcdn.com/w40/in.png" alt="India" class="w-8 rounded">
+                                    <div>
+                                        <div class="font-bold">Mumbai Health Camp</div>
+                                        <div class="text-xs text-gray-400">Diabetic retinopathy • 5 min ago</div>
+                                    </div>
+                                </div>
+                                <span class="text-impact-amber font-bold">Flagged</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" class="w-8 rounded">
+                                    <div>
+                                        <div class="font-bold">Dhaka Rural Unit</div>
+                                        <div class="text-xs text-gray-400">TB detection • 12 min ago</div>
+                                    </div>
+                                </div>
+                                <span class="text-impact-green font-bold">Clear</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-white/10">
+                            <div class="flex justify-between text-sm text-gray-400 mb-2">
+                                <span>Today's Scans</span>
+                                <span class="text-white font-mono">1,247</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-impact-green to-impact-blue h-2 rounded-full w-[75%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-32 px-6 bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-20">How We Solve Problems</h2>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl group-hover:scale-110 group-hover:bg-impact-blue/20 transition-all duration-300">
+                        <i class="fas fa-search text-impact-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">1. Identify</h3>
+                    <p class="text-gray-400 text-sm">Local communities report needs through our decentralized platform</p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl group-hover:scale-110 group-hover:bg-impact-green/20 transition-all duration-300">
+                        <i class="fas fa-code text-impact-green"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">2. Build</h3>
+                    <p class="text-gray-400 text-sm">Open-source development with focus on accessibility and low-cost</p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl group-hover:scale-110 group-hover:bg-impact-amber/20 transition-all duration-300">
+                        <i class="fas fa-rocket text-impact-amber"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">3. Deploy</h3>
+                    <p class="text-gray-400 text-sm">Partnerships with NGOs and governments for real-world implementation</p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl group-hover:scale-110 group-hover:bg-impact-coral/20 transition-all duration-300">
+                        <i class="fas fa-chart-line text-impact-coral"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">4. Measure</h3>
+                    <p class="text-gray-400 text-sm">Transparent impact tracking on blockchain, open to all</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contribute Section -->
+    <section id="contribute" class="py-32 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-gray-900 to-impact-dark"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10 text-center">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6">Join the Solution</h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                Whether you're a developer, designer, domain expert, or donor—there's a way for you to contribute to solving humanity's biggest challenges.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="glass-card p-8 rounded-3xl border border-white/10 hover:border-impact-blue/50 transition text-left group">
+                    <i class="fas fa-laptop-code text-4xl text-impact-blue mb-4 group-hover:scale-110 transition-transform block"></i>
+                    <h3 class="text-xl font-bold mb-2">Develop</h3>
+                    <p class="text-gray-400 text-sm mb-4">Contribute code to active repositories. From AI models to frontend UI.</p>
+                    <a href="#" class="text-impact-blue text-sm font-bold flex items-center gap-2">Browse Issues <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl border border-white/10 hover:border-impact-green/50 transition text-left group">
+                    <i class="fas fa-hand-holding-usd text-4xl text-impact-green mb-4 group-hover:scale-110 transition-transform block"></i>
+                    <h3 class="text-xl font-bold mb-2">Fund</h3>
+                    <p class="text-gray-400 text-sm mb-4">Directly fund specific projects with crypto or fiat. 100% transparent.</p>
+                    <a href="#" class="text-impact-green text-sm font-bold flex items-center gap-2">View Projects <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl border border-white/10 hover:border-impact-amber/50 transition text-left group">
+                    <i class="fas fa-users text-4xl text-impact-amber mb-4 group-hover:scale-110 transition-transform block"></i>
+                    <h3 class="text-xl font-bold mb-2">Field Test</h3>
+                    <p class="text-gray-400 text-sm mb-4">Deploy solutions in your community. Help us iterate with real feedback.</p>
+                    <a href="#" class="text-impact-amber text-sm font-bold flex items-center gap-2">Apply <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-8 border border-white/10 max-w-3xl mx-auto">
+                <h3 class="text-2xl font-bold mb-4">Get Updates</h3>
+                <p class="text-gray-400 mb-6">Weekly digest of new solutions, impact reports, and opportunities to help.</p>
+                <form class="flex gap-4 flex-col sm:flex-row" onsubmit="event.preventDefault(); alert('Welcome to the mission!');">
+                    <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-full bg-white/5 border border-white/20 focus:border-impact-blue outline-none text-white" required>
+                    <button type="submit" class="px-8 py-4 bg-white text-black rounded-full font-bold hover:scale-105 transition">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 py-12 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fas fa-globe text-impact-blue text-2xl"></i>
+                    <span class="text-2xl font-bold">Solve.Global</span>
+                </div>
+                <p class="text-gray-400 text-sm">Open-source technology for human flourishing.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4">Solutions</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Healthcare</a></li>
+                    <li><a href="#" class="hover:text-white transition">Climate</a></li>
+                    <li><a href="#" class="hover:text-white transition">Education</a></li>
+                    <li><a href="#" class="hover:text-white transition">Agriculture</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4">Community</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">GitHub</a></li>
+                    <li><a href="#" class="hover:text-white transition">Discord</a></li>
+                    <li><a href="#" class="hover:text-white transition">Forum</a></li>
+                    <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4">Connect</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition"><i class="fab fa-github"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/10 text-center text-sm text-gray-500">
+            <p>&copy; 2024 Solve.Global Foundation. Open source under MIT License.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animate numbers on load
+        function animateValue(id, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                document.getElementById(id).textContent = value.toLocaleString() + (id === 'carbon-reduced' ? 'K' : id === 'countries' ? '' : 'M');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Start animations when page loads
+        window.addEventListener('load', () => {
+            animateValue('lives-saved', 0, 2.4, 2000);
+            animateValue('carbon-reduced', 0, 450, 2000);
+            animateValue('countries', 0, 127, 2000);
+            animateValue('developers', 0, 12, 2000);
+        });
+
+        // Simulate live ticker updates
+        setInterval(() => {
+            const counters = document.querySelectorAll('.live-counter');
+            counters.forEach(counter => {
+                // Subtle pulse effect on update
+                counter.style.transform = 'scale(1.05)';
+                setTimeout(() => counter.style.transform = 'scale(1)', 200);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>
